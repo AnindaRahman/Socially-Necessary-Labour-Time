@@ -5,34 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SNLT — Logical Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0d0d0b;
-  --bg2: #141410;
-  --bg3: #1a1a15;
-  --ink: #e8e4d8;
-  --ink2: #a09a88;
-  --ink3: #5a5448;
-  --gold: #c9a84c;
-  --gold2: #7a621e;
-  --amber: #d4713a;
-  --teal: #4a9e8a;
-  --violet: #8a72c8;
-  --coral: #c45a5a;
-  --border: #2a2820;
-  --border2: #3a3830;
+  --bg:      #f5f2eb;
+  --bg2:     #ffffff;
+  --bg3:     #ede9e0;
+  --ink:     #1a1712;
+  --ink2:    #3d3a34;
+  --ink3:    #7a7468;
+  --gold:    #8a6a1e;
+  --gold-bg: #fdf3dc;
+  --amber:   #8c3d10;
+  --amber-bg:#fdeee6;
+  --teal:    #1a5c50;
+  --teal-bg: #e4f4f1;
+  --violet:  #3d2a8a;
+  --violet-bg:#eeebfb;
+  --coral:   #8a2020;
+  --coral-bg:#fceaea;
+  --border:  #d8d2c4;
+  --border2: #c8c0b0;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 15px;
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
@@ -41,36 +44,28 @@ body {
 /* ── HEADER ── */
 header {
   position: relative;
-  padding: 72px 60px 48px;
-  border-bottom: 1px solid var(--border2);
-  overflow: hidden;
-}
-
-header::before {
-  content: '';
-  position: absolute;
-  top: -120px; right: -80px;
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
-  pointer-events: none;
+  padding: 64px 60px 44px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
 }
 
 .header-label {
-  font-size: 10px;
-  letter-spacing: 0.3em;
+  font-size: 11px;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 20px;
-  font-weight: 400;
+  margin-bottom: 18px;
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
 h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 5vw, 64px);
+  font-family: 'Lora', serif;
+  font-size: clamp(28px, 4.5vw, 56px);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.1;
   color: var(--ink);
-  max-width: 700px;
+  max-width: 680px;
   margin-bottom: 16px;
 }
 
@@ -81,200 +76,210 @@ h1 em {
 
 .header-sub {
   color: var(--ink2);
-  font-size: 12px;
-  max-width: 520px;
-  line-height: 1.7;
+  font-size: 15px;
+  max-width: 560px;
+  line-height: 1.75;
   margin-top: 12px;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
 .header-meta {
-  margin-top: 32px;
+  margin-top: 28px;
   display: flex;
-  gap: 32px;
-  font-size: 10px;
-  letter-spacing: 0.15em;
+  gap: 28px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink3);
+  font-family: 'Source Sans 3', sans-serif;
 }
 
-.header-meta span { color: var(--gold2); }
+.header-meta span { color: var(--gold); font-weight: 600; }
 
 /* ── LEGEND ── */
 .legend {
-  padding: 20px 60px;
+  padding: 16px 60px;
   border-bottom: 1px solid var(--border);
+  background: var(--bg);
   display: flex;
-  gap: 28px;
+  gap: 24px;
   flex-wrap: wrap;
   align-items: center;
 }
 
 .legend-label {
-  font-size: 10px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink3);
-  margin-right: 8px;
+  font-weight: 600;
+  margin-right: 4px;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 10px;
+  gap: 6px;
+  font-size: 12px;
   color: var(--ink2);
-  letter-spacing: 0.05em;
 }
 
 .legend-pip {
-  width: 8px; height: 8px;
-  border-radius: 1px;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  border: 1.5px solid;
   flex-shrink: 0;
 }
 
 /* ── MAIN LAYOUT ── */
 main {
   display: grid;
-  grid-template-columns: 1fr 380px;
-  min-height: calc(100vh - 200px);
+  grid-template-columns: 1fr 400px;
+  min-height: calc(100vh - 180px);
+  align-items: start;
 }
 
 /* ── NETWORK CANVAS ── */
 .network-wrap {
-  position: relative;
   padding: 48px 40px 80px 60px;
   border-right: 1px solid var(--border);
-  overflow: hidden;
 }
 
-.network-wrap::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 80px;
-  background: linear-gradient(to top, var(--bg), transparent);
-  pointer-events: none;
-}
-
-/* ── NODES ── */
-.layer {
-  margin-bottom: 52px;
-}
+/* ── LAYERS ── */
+.layer { margin-bottom: 48px; }
 
 .layer-title {
-  font-size: 9px;
-  letter-spacing: 0.35em;
+  font-size: 10px;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--ink3);
-  margin-bottom: 18px;
-  padding-left: 2px;
-  border-left: 2px solid var(--border2);
-  padding-left: 10px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--border2);
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
 .node-row {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
+/* ── NODE ── */
 .node {
   position: relative;
-  border: 1px solid var(--border2);
+  border: 1.5px solid var(--border);
   background: var(--bg2);
-  padding: 14px 16px;
+  padding: 16px 18px;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  transition: box-shadow 0.18s, transform 0.14s, border-color 0.18s;
   flex: 0 0 auto;
-  width: calc(33.33% - 11px);
-  min-width: 180px;
-  overflow: hidden;
-}
-
-.node::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  opacity: 0;
-  transition: opacity 0.2s;
+  width: calc(33.33% - 10px);
+  min-width: 190px;
+  border-radius: 4px;
 }
 
 .node:hover {
-  border-color: var(--border2);
-  background: var(--bg3);
   transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
 }
 
-.node:hover::before { opacity: 1; }
-.node.active { background: var(--bg3); }
-.node.active::before { opacity: 1; }
+.node.active {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
 
-/* Type colours */
+/* top accent bar */
+.node::before {
+  content: '';
+  position: absolute;
+  top: -1.5px; left: -1.5px; right: -1.5px;
+  height: 3px;
+  border-radius: 4px 4px 0 0;
+}
+
+/* type styles */
+.node.axiom { background: var(--gold-bg); border-color: #d4b86a; }
 .node.axiom::before { background: var(--gold); }
-.node.axiom.active, .node.axiom:hover { border-color: var(--gold2); }
+.node.axiom.active, .node.axiom:hover { border-color: var(--gold); }
 
+.node.crisis { background: var(--amber-bg); border-color: #e0a882; }
 .node.crisis::before { background: var(--amber); }
-.node.crisis.active, .node.crisis:hover { border-color: #6a3818; }
+.node.crisis.active, .node.crisis:hover { border-color: var(--amber); }
 
+.node.politics { background: var(--teal-bg); border-color: #7ec4b8; }
 .node.politics::before { background: var(--teal); }
-.node.politics.active, .node.politics:hover { border-color: #2a5e52; }
+.node.politics.active, .node.politics:hover { border-color: var(--teal); }
 
+.node.question { background: var(--violet-bg); border-color: #a898d8; border-style: dashed; }
 .node.question::before { background: var(--violet); }
-.node.question.active, .node.question:hover { border-color: #4a3a78; }
-.node.question { border-style: dashed; }
+.node.question.active, .node.question:hover { border-color: var(--violet); }
 
+.node.open { background: var(--coral-bg); border-color: #d89090; border-style: dashed; }
 .node.open::before { background: var(--coral); }
-.node.open.active, .node.open:hover { border-color: #6a2a2a; }
-.node.open { border-style: dashed; }
+.node.open.active, .node.open:hover { border-color: var(--coral); }
 
+/* node text */
 .node-tag {
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: 10px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  margin-bottom: 8px;
-  font-weight: 400;
+  margin-bottom: 7px;
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
-.node.axiom .node-tag { color: var(--gold); }
-.node.crisis .node-tag { color: var(--amber); }
+.node.axiom   .node-tag { color: var(--gold); }
+.node.crisis  .node-tag { color: var(--amber); }
 .node.politics .node-tag { color: var(--teal); }
 .node.question .node-tag { color: var(--violet); }
-.node.open .node-tag { color: var(--coral); }
+.node.open    .node-tag { color: var(--coral); }
 
 .node-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.3;
+  font-family: 'Lora', serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--ink);
   margin-bottom: 6px;
 }
 
 .node-sub {
-  font-size: 11px;
-  color: var(--ink3);
-  line-height: 1.5;
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.55;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
 .node-arrow {
   position: absolute;
   bottom: 10px; right: 12px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink3);
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity 0.15s;
+  font-family: sans-serif;
 }
 .node:hover .node-arrow { opacity: 1; }
 
-/* ── CONNECTIONS SVG ── */
-.connections-svg {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 0;
+/* ── FLOW ARROW ── */
+.flow-arrow {
+  text-align: center;
+  padding: 4px 0;
+  color: var(--border2);
+  font-size: 18px;
+  margin-bottom: 0;
 }
+
+/* ── FINAL NODE ── */
+.node.final {
+  width: 100%;
+  border: 2px solid var(--teal);
+  background: var(--teal-bg);
+}
+.node.final::before { background: var(--teal); }
+.node.final .node-title { font-size: 17px; }
 
 /* ── DETAIL PANEL ── */
 .detail-panel {
@@ -283,8 +288,8 @@ main {
   height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--bg2);
   border-left: 1px solid var(--border);
-  background: var(--bg);
   overflow: hidden;
 }
 
@@ -295,26 +300,29 @@ main {
 }
 
 .panel-header-label {
-  font-size: 9px;
-  letter-spacing: 0.3em;
+  font-size: 10px;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--ink3);
   margin-bottom: 12px;
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
 .panel-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
+  font-family: 'Lora', serif;
+  font-size: 19px;
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.3;
   color: var(--ink);
-  min-height: 52px;
+  min-height: 50px;
 }
 
 .panel-type-bar {
-  height: 2px;
+  height: 3px;
   margin-top: 16px;
-  background: var(--border2);
+  background: var(--border);
+  border-radius: 2px;
   transition: background 0.3s;
 }
 
@@ -323,19 +331,20 @@ main {
   flex: 1;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--border2) transparent;
+  scrollbar-color: var(--border) transparent;
 }
 
-.panel-body::-webkit-scrollbar { width: 3px; }
-.panel-body::-webkit-scrollbar-thumb { background: var(--border2); }
+.panel-body::-webkit-scrollbar { width: 4px; }
+.panel-body::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
 
 .panel-text {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--ink2);
-  line-height: 1.85;
+  line-height: 1.8;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.3s, transform 0.3s;
+  transform: translateY(6px);
+  transition: opacity 0.28s, transform 0.28s;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
 .panel-text.visible {
@@ -343,95 +352,76 @@ main {
   transform: translateY(0);
 }
 
+.panel-text p { margin-bottom: 1.1em; color: var(--ink2); }
+.panel-text p:last-child { margin-bottom: 0; }
+
 .panel-empty {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink3);
   font-style: italic;
-  padding: 20px 0;
+  font-family: 'Lora', serif;
+  line-height: 1.7;
 }
 
 .panel-footer {
-  padding: 20px 32px;
+  padding: 16px 32px;
   border-top: 1px solid var(--border);
   flex-shrink: 0;
   font-size: 10px;
   color: var(--ink3);
   letter-spacing: 0.1em;
-}
-
-.panel-counter {
-  font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  color: var(--border2);
-  font-style: italic;
-  text-align: right;
-  margin-top: 4px;
-  user-select: none;
-}
-
-/* ── FLOW ARROWS ── */
-.flow-arrow {
-  text-align: center;
-  padding: 6px 0;
-  color: var(--ink3);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-}
-
-/* ── FINAL NODE ── */
-.node.final {
-  width: 100%;
-  border: 1px solid var(--gold2);
-  background: linear-gradient(135deg, var(--bg2) 0%, #1e1a0e 100%);
-}
-.node.final::before { background: var(--gold); width: 100%; }
-.node.final .node-title { font-size: 16px; }
-
-/* ── FOOTER ── */
-footer {
-  padding: 32px 60px;
-  border-top: 1px solid var(--border);
+  text-transform: uppercase;
+  font-family: 'Source Sans 3', sans-serif;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+}
+
+.panel-counter {
+  font-family: 'Lora', serif;
+  font-size: 24px;
+  color: var(--border2);
+  font-style: italic;
+  user-select: none;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
   color: var(--ink3);
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
-footer span { color: var(--gold2); }
-
-/* ── SCAN LINE TEXTURE ── */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,0,0,0.03) 2px,
-    rgba(0,0,0,0.03) 4px
-  );
-  pointer-events: none;
-  z-index: 999;
-}
+footer span { color: var(--gold); font-weight: 600; }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   main { grid-template-columns: 1fr; }
-  .detail-panel { position: fixed; bottom: 0; left: 0; right: 0; height: auto; max-height: 55vh; border-top: 1px solid var(--border2); z-index: 50; display: none; }
+  .detail-panel {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    height: auto; max-height: 55vh;
+    border-top: 1px solid var(--border);
+    border-left: none;
+    z-index: 50; display: none;
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.1);
+  }
   .detail-panel.open { display: flex; }
-  header { padding: 40px 24px 32px; }
-  .legend { padding: 16px 24px; }
+  header, .legend, footer { padding-left: 24px; padding-right: 24px; }
   .network-wrap { padding: 32px 24px 60px; }
-  .node { width: calc(50% - 8px); min-width: 140px; }
-  footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  .node { width: calc(50% - 7px); min-width: 150px; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 520px) {
   .node { width: 100%; }
+  h1 { font-size: 26px; }
 }
 </style>
 </head>
@@ -450,43 +440,38 @@ body::after {
 
 <div class="legend">
   <span class="legend-label">Key</span>
-  <div class="legend-item"><div class="legend-pip" style="background:#7a621e;border:1px solid #c9a84c"></div>Axiom</div>
-  <div class="legend-item"><div class="legend-pip" style="background:#6a3818;border:1px solid #d4713a"></div>Crisis logic</div>
-  <div class="legend-item"><div class="legend-pip" style="background:#2a5e52;border:1px solid #4a9e8a"></div>Political</div>
-  <div class="legend-item"><div class="legend-pip" style="background:#4a3a78;border:1px solid #8a72c8;border-style:dashed"></div>Open question</div>
-  <div class="legend-item"><div class="legend-pip" style="background:#6a2a2a;border:1px solid #c45a5a;border-style:dashed"></div>Unresolved tension</div>
-  <div style="margin-left:auto;font-size:10px;color:var(--ink3);letter-spacing:0.1em">← select any node to expand</div>
+  <div class="legend-item"><div class="legend-pip" style="background:var(--gold-bg);border-color:var(--gold)"></div>Axiom</div>
+  <div class="legend-item"><div class="legend-pip" style="background:var(--amber-bg);border-color:var(--amber)"></div>Crisis logic</div>
+  <div class="legend-item"><div class="legend-pip" style="background:var(--teal-bg);border-color:var(--teal)"></div>Political</div>
+  <div class="legend-item"><div class="legend-pip" style="background:var(--violet-bg);border-color:var(--violet);border-style:dashed"></div>Open question</div>
+  <div class="legend-item"><div class="legend-pip" style="background:var(--coral-bg);border-color:var(--coral);border-style:dashed"></div>Unresolved tension</div>
+  <div style="margin-left:auto;font-size:11px;color:var(--ink3);letter-spacing:0.08em">← select any node to read the full argument</div>
 </div>
 
 <main>
   <div class="network-wrap">
 
-    <!-- LAYER 1: AXIOMS -->
     <div class="layer">
       <div class="layer-title">I — Foundational axioms</div>
       <div class="node-row">
-
         <div class="node axiom" onclick="show('a1')">
           <div class="node-tag">Axiom 1</div>
           <div class="node-title">Labour is the source of value</div>
-          <div class="node-sub">Not a moral claim — a structural description of how capitalism coordinates society through exchange</div>
+          <div class="node-sub">Not a moral claim — a structural description of how capitalism coordinates society through commodity exchange</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node axiom" onclick="show('a2')">
           <div class="node-tag">Axiom 2</div>
           <div class="node-title">Value is socialised, not individual</div>
           <div class="node-sub">Only the average labour time counts — deviation above or below is absorbed by the market</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node axiom" onclick="show('a3')">
           <div class="node-tag">Axiom 3</div>
           <div class="node-title">The working day is structurally divided</div>
-          <div class="node-sub">Necessary time (reproduces the wage) + surplus time (appropriated as profit) — this is exploitation as structure, not theft</div>
+          <div class="node-sub">Necessary time (reproduces the wage) + surplus time (appropriated as profit) — exploitation as structure, not theft</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
@@ -495,7 +480,7 @@ body::after {
     <div class="layer">
       <div class="layer-title">I — cont.</div>
       <div class="node-row">
-        <div class="node axiom" onclick="show('a4')" style="width:100%;max-width:580px">
+        <div class="node axiom" onclick="show('a4')" style="width:100%;max-width:620px">
           <div class="node-tag">Axiom 4 — The structural imperative</div>
           <div class="node-title">Competition compels automation</div>
           <div class="node-sub">Each firm must reduce labour time below the social average or be undercut. This is not a policy choice — it is the internal logic of the system, generating capitalism's deepest contradiction: it is compelled to destroy the very substance that creates its value.</div>
@@ -506,240 +491,202 @@ body::after {
 
     <div class="flow-arrow">↓</div>
 
-    <!-- LAYER 2: CRISIS LOGIC -->
     <div class="layer">
       <div class="layer-title">II — Crisis logic</div>
       <div class="node-row">
-
         <div class="node crisis" onclick="show('c1')">
           <div class="node-tag">Crisis 1</div>
           <div class="node-title">SNLT falls; value per commodity shrinks</div>
           <div class="node-sub">Productivity rises in physical terms while value embedded in each unit falls</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node crisis" onclick="show('c2')">
           <div class="node-tag">Crisis 2</div>
           <div class="node-title">Profit rates come under pressure</div>
-          <div class="node-sub">Less living labour = less surplus value in the aggregate — the law of the tendency of the rate of profit to fall</div>
+          <div class="node-sub">Less living labour = less surplus value in aggregate — the tendency of the rate of profit to fall</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node crisis" onclick="show('c3')">
           <div class="node-tag">Crisis 3</div>
           <div class="node-title">Capital migrates to extraction</div>
           <div class="node-sub">Finance, rent, monopoly, IP — redistributing a shrinking pool rather than expanding it</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
     <div class="flow-arrow">↓</div>
 
-    <!-- LAYER 3: CONTEMPORARY FORMS -->
     <div class="layer">
       <div class="layer-title">III — Contemporary forms of extraction</div>
       <div class="node-row">
-
         <div class="node crisis" onclick="show('cf1')">
           <div class="node-tag">Form</div>
           <div class="node-title">Financialisation</div>
           <div class="node-sub">M–M′ displaces M–C–M′. Capital accumulates via speculation, not production.</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node crisis" onclick="show('cf2')">
           <div class="node-tag">Form</div>
           <div class="node-title">Platform monopoly</div>
           <div class="node-sub">Control over infrastructure, not production of commodities. The tollbooth economy.</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node crisis" onclick="show('cf3')">
           <div class="node-tag">Form</div>
           <div class="node-title">IP maximalism &amp; rent</div>
-          <div class="node-sub">Patents, data ownership, and copyrights function as rent mechanisms. Knowledge fenced off.</div>
+          <div class="node-sub">Patents, data ownership, copyrights as rent mechanisms. Knowledge fenced off as artificial scarcity.</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
     <div class="flow-arrow">↓</div>
 
-    <!-- LAYER 4: GIG ECONOMY -->
     <div class="layer">
       <div class="layer-title">IV — The gig economy as SNLT mechanism</div>
       <div class="node-row">
-
         <div class="node crisis" onclick="show('g1')">
           <div class="node-tag">Mechanism</div>
           <div class="node-title">Algorithmic management replaces the foreman</div>
           <div class="node-sub">Ratings, deactivation, surge pricing — real subsumption without employment relation</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node crisis" onclick="show('g2')">
           <div class="node-tag">Mechanism</div>
           <div class="node-title">Risk externalised onto workers</div>
           <div class="node-sub">Fixed costs, idle time, and social insurance all borne by the worker. Surplus extraction maximised.</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node politics" onclick="show('g3')">
           <div class="node-tag">Key political insight</div>
           <div class="node-title">Compression is inevitable; distribution is political</div>
           <div class="node-sub">Productivity gains go to workers, consumers, or capital. Under current power relations: overwhelmingly to capital.</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
     <div class="flow-arrow">↓</div>
 
-    <!-- LAYER 5: OPEN QUESTIONS -->
     <div class="layer">
       <div class="layer-title">V — Theoretical fork: Postone vs Dyer-Witheford</div>
       <div class="node-row">
-
-        <div class="node question" onclick="show('p1')" style="width:calc(50% - 8px)">
+        <div class="node question" onclick="show('p1')" style="width:calc(50% - 7px)">
           <div class="node-tag">Postone</div>
           <div class="node-title">Transcend the labour-value form</div>
           <div class="node-sub">Do not defend labour against capital — abolish the form that makes both possible. Automation generates the material possibility of freedom; social relations block its realisation.</div>
           <div class="node-arrow">→</div>
         </div>
-
-        <div class="node question" onclick="show('p2')" style="width:calc(50% - 8px)">
+        <div class="node question" onclick="show('p2')" style="width:calc(50% - 7px)">
           <div class="node-tag">Dyer-Witheford</div>
           <div class="node-title">Reorganise the global proletariat</div>
-          <div class="node-sub">Labour is not abolished — it is dispersed and fragmented. The algorithm is a political technology of fragmentation. Resistance must be rebuilt in new forms.</div>
+          <div class="node-sub">Labour is not abolished — it is dispersed and fragmented. The algorithm is a political technology of fragmentation. Resistance must be rebuilt.</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
     <div class="flow-arrow">↓</div>
 
-    <!-- LAYER 6: DIGITAL LABOUR -->
     <div class="layer">
       <div class="layer-title">VI — The attention economy: SNLT or beyond?</div>
       <div class="node-row">
-
         <div class="node question" onclick="show('d1')">
           <div class="node-tag">Fuchs — digital labour</div>
           <div class="node-title">Unwaged labour thesis</div>
-          <div class="node-sub">User activity produces value; the platform appropriates the surplus. SNLT extensible.</div>
+          <div class="node-sub">User activity produces value; the platform appropriates the surplus. SNLT extensible to digital activity.</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node question" onclick="show('d2')">
           <div class="node-tag">Harvey — monopoly rent</div>
           <div class="node-title">Rent redistribution thesis</div>
           <div class="node-sub">Platforms redistribute value via gatekeeping — they do not create it. Attention is scarce, not produced.</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node open" onclick="show('d3')">
           <div class="node-tag">Zuboff — surveillance capitalism</div>
           <div class="node-title">Behavioural surplus: beyond SNLT</div>
-          <div class="node-sub">Human experience is the raw material. Prediction products. A new accumulation logic that exceeds the framework.</div>
+          <div class="node-sub">Human experience as raw material. Prediction products sold to third parties. A new accumulation logic.</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
     <div class="flow-arrow">↓</div>
 
-    <!-- LAYER 7: MACHINES -->
     <div class="layer">
       <div class="layer-title">VII — Why machines cannot replace living labour</div>
       <div class="node-row">
-
-        <div class="node question" onclick="show('m1')" style="width:calc(50% - 8px)">
+        <div class="node question" onclick="show('m1')" style="width:calc(50% - 7px)">
           <div class="node-tag">The transfer distinction</div>
           <div class="node-title">Machines transfer value — they do not create it</div>
-          <div class="node-sub">A machine passes on what it cost to make. It cannot produce more value than was put into producing it. Only living labour generates the gap — surplus value.</div>
+          <div class="node-sub">A machine passes on what it cost to make. Only living labour generates the gap — surplus value — between what the worker is paid and what they produce.</div>
           <div class="node-arrow">→</div>
         </div>
-
-        <div class="node open" onclick="show('m2')" style="width:calc(50% - 8px)">
+        <div class="node open" onclick="show('m2')" style="width:calc(50% - 7px)">
           <div class="node-tag">Structural consequence</div>
           <div class="node-title">Automated firms win market share; aggregate value falls</div>
-          <div class="node-sub">The competitive advantage of automation disappears as it generalises. Value per unit shrinks. The crisis deepens systemically.</div>
+          <div class="node-sub">Competitive advantage from automation disappears as it generalises. The social average falls. Crisis deepens systemically.</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
     <div class="flow-arrow">↓</div>
 
-    <!-- LAYER 8: TENSIONS -->
     <div class="layer">
       <div class="layer-title">VIII — Unresolved tensions</div>
       <div class="node-row">
-
         <div class="node open" onclick="show('t1')">
           <div class="node-tag">Tension 1</div>
           <div class="node-title">Rising productivity, stagnant wages</div>
-          <div class="node-sub">Since 1980, the link has been severed. This is a political fact about the defeat of organised labour — not a technical fact about automation.</div>
+          <div class="node-sub">Since 1980, the link has been severed. A political fact about the defeat of organised labour — not a technical fact about automation.</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node open" onclick="show('t2')">
           <div class="node-tag">Tension 2</div>
           <div class="node-title">Three destinations of productivity gains</div>
           <div class="node-sub">Workers / consumers / capital. The balance of forces — broken unions, mobile capital, fragmented labour — determines the outcome.</div>
           <div class="node-arrow">→</div>
         </div>
-
         <div class="node open" onclick="show('t3')">
           <div class="node-tag">Tension 3</div>
           <div class="node-title">Is SNLT extensible to immaterial labour?</div>
           <div class="node-sub">Attention, affect, data, care — they resist measurement in average labour time. The framework requires extension, not abandonment.</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
     <div class="flow-arrow">↓</div>
 
-    <!-- LAYER 9: SYNTHESIS -->
     <div class="layer">
       <div class="layer-title">IX — Synthesis</div>
       <div class="node-row">
-
-        <div class="node politics" onclick="show('s1')" style="width:calc(50% - 8px)">
+        <div class="node politics" onclick="show('s1')" style="width:calc(50% - 7px)">
           <div class="node-tag">Synthesis A</div>
           <div class="node-title">SNLT explains the crisis even as it is eroded</div>
-          <div class="node-sub">Financialisation, monopoly, and rent extraction are capital's structural response to the erosion of its own value-creating foundation. The concept remains the diagnostic thread.</div>
+          <div class="node-sub">Financialisation, monopoly, and rent extraction are capital's structural response to the erosion of its own value-creating foundation.</div>
           <div class="node-arrow">→</div>
         </div>
-
-        <div class="node politics" onclick="show('s2')" style="width:calc(50% - 8px)">
+        <div class="node politics" onclick="show('s2')" style="width:calc(50% - 7px)">
           <div class="node-tag">Synthesis B</div>
           <div class="node-title">The historical possibility is real but not self-realising</div>
-          <div class="node-sub">Technology could free humanity from toil (Postone). But only organised collective power can actualise it against the interests of capital (Dyer-Witheford).</div>
+          <div class="node-sub">Technology could free humanity from toil. But only organised collective power can actualise it against the interests of capital.</div>
           <div class="node-arrow">→</div>
         </div>
-
       </div>
     </div>
 
     <div class="flow-arrow">↓</div>
 
-    <!-- FINAL CONCLUSION -->
     <div class="layer">
       <div class="node-row">
         <div class="node final politics" onclick="show('fa')">
           <div class="node-tag">Axiomatic conclusion</div>
           <div class="node-title">SNLT is the most powerful diagnostic available for contemporary capitalism</div>
-          <div class="node-sub">It connects productivity → precarity → financialisation → crisis into a single coherent explanation. It reveals that rising productivity coexisting with stagnant wages, platform monopoly, and recurrent financial crisis are not separate failures but one structural condition — while remaining genuinely open to extension for immaterial, affective, and digital labour where the framework requires development.</div>
+          <div class="node-sub">It connects productivity → precarity → financialisation → crisis into a single coherent explanation. It reveals that rising productivity coexisting with stagnant wages, platform monopoly, and recurrent financial instability are not separate failures but one structural condition — while remaining genuinely open to extension for immaterial, affective, and digital labour.</div>
           <div class="node-arrow">→</div>
         </div>
       </div>
@@ -752,17 +699,17 @@ body::after {
     <div class="panel-header">
       <div class="panel-header-label">Selected node</div>
       <div class="panel-title" id="panel-title">
-        <span style="color:var(--ink3);font-style:italic;font-family:'Playfair Display',serif;font-size:16px">Select a node to read the full argument</span>
+        <span style="color:var(--ink3);font-style:italic">Select a node to read the full argument</span>
       </div>
       <div class="panel-type-bar" id="panel-bar"></div>
     </div>
     <div class="panel-body">
       <div class="panel-text" id="panel-text">
-        <p class="panel-empty">Each node in this network represents a proposition in the logical structure of the SNLT argument. Axioms at the top are foundational; each subsequent layer derives from those above it. Open questions and unresolved tensions branch from the main chain. The synthesis nodes at the base represent the strongest claims the argument can make given the tensions above.</p>
+        <p class="panel-empty">Each node represents a proposition in the logical structure of the SNLT argument. Axioms at the top are foundational; each subsequent layer derives from those above it. Open questions and unresolved tensions branch from the main chain. The synthesis nodes represent the strongest claims the argument can make given the tensions above.</p>
       </div>
     </div>
     <div class="panel-footer">
-      <div>Marx → Capital (1867)</div>
+      <div>Marx · Capital (1867)</div>
       <div class="panel-counter" id="panel-counter">—</div>
     </div>
   </div>
@@ -776,295 +723,61 @@ body::after {
 
 <script>
 const nodes = {
-  a1: {
-    type: 'axiom',
-    title: 'Axiom 1 — Labour is the source of value',
-    body: `This is not a moral claim but a structural description of how capitalism works as a system of social coordination through commodity exchange. Value is not inherent in things; it is crystallised human labour time, recognised and validated through market exchange.
-
-Aristotle posed the puzzle of commensurability centuries before capitalism: how can a bed and a house be exchanged at all, given their radical qualitative difference? He concluded exchange requires a common measure — but could not identify it. Marx answered: what makes qualitatively different things commensurable is the abstraction of all concrete labour into undifferentiated human effort measured in time. This abstraction is not a mental operation performed by economists — it is what capitalism actually does to labour through the wage relation and the commodity form.
-
-This is what distinguishes Marx from Ricardo. Ricardo accepted the labour theory of value but treated it as an eternal truth. Marx historicised it: abstract labour as a real social form is specific to capitalism. In a different social organisation — production for use rather than exchange — the same physical activity would not be "labour" in this sense.`
-  },
-  a2: {
-    type: 'axiom',
-    title: 'Axiom 2 — Value is socialised, not individual',
-    body: `Your individual effort counts only to the degree it matches the socially average technique and intensity prevailing in your industry at this historical moment. If you take four hours where the average is one, you produce only one hour's worth of value — the market will not pay for your inefficiency. If you automate and take thirty minutes, you gain a temporary competitive advantage and earn a profit premium — until the average shifts to match your technique.
-
-This is what makes capitalism a system of perpetual technical revolution, regardless of the intentions of individual capitalists. Each firm is structurally compelled to beat the average. But as each firm improves, the average continuously resets. The social average is not a stable benchmark — it is a moving target that each act of competitive improvement raises.
-
-This dynamic is what connects individual profit-seeking to the macro-level crisis of falling value per commodity. No individual firm intends to erode the value basis of the system — but each act of competitive innovation does precisely that at the aggregate level.`
-  },
-  a3: {
-    type: 'axiom',
-    title: 'Axiom 3 — The working day is structurally divided',
-    body: `Necessary labour time: the portion of the working day in which the worker reproduces the equivalent of their own wage — the cost of their food, shelter, skills, and social reproduction. This is what the capitalist pays for.
-
-Surplus labour time: the portion above that, which the worker performs but does not receive — this is appropriated by the capitalist as profit, and constitutes surplus value.
-
-This is Marx's theory of exploitation — not a moral accusation but a structural description. The worker is paid the value of their labour power (what it costs to reproduce their capacity to work), not the value they produce. The gap between these two — surplus labour time — is the source of profit. No fraud is required, no cheating, no violation of market principles. The wage relation, conducted fairly and openly, produces exploitation as its normal, unremarkable output.
-
-The Ricardian socialists (Hodgskin, Thompson) saw this in the 1820s–40s and called it robbery. Marx accepted the diagnosis but argued they missed the systemic character: it is not theft from a specific capitalist to a specific worker — it is a structural feature of the wage-labour relation as such.`
-  },
-  a4: {
-    type: 'axiom',
-    title: 'Axiom 4 — Competition compels automation',
-    body: `No individual capitalist chooses to automate out of malice toward workers. They are compelled by the competitive logic of the system. The firm that reduces labour time below the social average earns a profit premium. The firm that fails to keep up is eventually undercut, loses market share, and is destroyed. Automation is not a policy option — it is a structural imperative.
-
-This makes technological displacement of labour not an accident or a political choice but an expression of capitalism's deepest drive. And this generates capitalism's central contradiction: the system is constitutively driven to destroy the very substance — living labour — from which its value, and therefore its profit, is derived.
-
-It is important to register how strange and total this contradiction is. Capitalism does not produce this dynamic occasionally or in specific sectors. It produces it universally and continuously, as the normal expression of its competitive logic. The system is structurally compelled toward its own crisis — not because of greed, bad policy, or moral failure, but because of the formal structure of how it organises the production of value.`
-  },
-  c1: {
-    type: 'crisis',
-    title: 'Crisis logic — SNLT falls as automation spreads',
-    body: `As automation generalises across an industry, the competitive advantage of the early adopter disappears and the new lower SNLT becomes the social average. More commodities are produced — in physical terms, productivity rises dramatically. But each commodity now embodies less value: less socialised human labour time is required to make it.
-
-This is not a paradox; it is the mechanism. The same quantity of human labour now produces far more physical output, but the output is worth less per unit. A car that takes four hours to produce is worth less in value terms than a car that took forty hours — even though they are physically identical.
-
-The consequence is that the aggregate value produced in the economy does not grow proportionally with physical output. Gdp grows; value (in the Marxian sense) may stagnate or fall relative to the mass of commodities produced. This gap between physical productivity and value productivity is the material root of what presents itself in the financial system as recurrent crises, stagnation, and the restless search for new profit opportunities.`
-  },
-  c2: {
-    type: 'crisis',
-    title: 'Crisis logic — Profit rates come under pressure',
-    body: `If surplus value originates in living labour, and living labour is progressively replaced by dead labour (machines, constant capital), then the ratio of living to dead labour in production falls. Since surplus value is produced only by living labour, the mass of surplus value available relative to the total capital invested tends to fall.
-
-This is Marx's law of the tendency of the rate of profit to fall — capitalism's most structurally important and most contested dynamic in Marxist political economy. It does not predict automatic collapse; there are countervailing tendencies (intensification of labour, reduction of wages, expansion into new markets, cheapening of constant capital). But these are countertendencies — they slow the process, they do not reverse its direction permanently.
-
-The consequence is that the system enters periodic crises of overaccumulation: too much capital relative to the available opportunities for profitable investment in production. Capital then searches for other outlets — finance, speculation, rent — which is precisely the migration described in the next layer.`
-  },
-  c3: {
-    type: 'crisis',
-    title: 'Crisis logic — Capital migrates to extraction',
-    body: `When production cannot generate sufficient surplus value, capital moves to where it can still extract a return. This migration takes several forms: finance (money producing money through interest, speculation, and asset-price inflation); rent (controlling access to scarce assets — land, urban property, digital infrastructure, bandwidth, platform access); and monopoly (eliminating competition to set prices above value).
-
-These are not new forms of value creation. A financial derivative does not produce value — it redistributes existing value. A landlord does not produce value — they extract rent from value produced elsewhere. A platform monopoly does not produce value — it captures a share of value produced by the businesses and workers that depend on its infrastructure.
-
-This is the key diagnostic claim: the last four decades of financialisation, platform monopolies, intellectual property maximalism, housing crises, and rent extraction from data and attention are not aberrations produced by bad policy choices. They are capital's structural response to the erosion of its own value-creating foundation in production. SNLT as a concept gives you the thread that connects all of these.`
-  },
-  cf1: {
-    type: 'crisis',
-    title: 'Form — Financialisation',
-    body: `The explosion of financial instruments, derivatives markets, asset-price inflation, and credit expansion since the 1970s is not an aberration produced by deregulation alone. Deregulation was a political choice — but it expressed a deeper structural pressure. Capital was accumulating faster than it could be profitably invested in productive activity, and it sought outlets.
-
-M–M' displaces M–C–M': capital circulates as money producing more money, bypassing the commodity and production phases. This is enormously profitable for those who control financial capital, and it is structurally rational from the perspective of the individual firm or investor. But from the perspective of the system as a whole, it represents an increasing disconnect between financial values and the underlying productive economy — the disconnect that periodically corrects itself in crises.
-
-The 2008 financial crisis is the most vivid recent expression of this: a vast superstructure of financial claims resting on an insufficient base of real value-producing activity.`
-  },
-  cf2: {
-    type: 'crisis',
-    title: 'Form — Platform monopoly',
-    body: `Amazon, Google, Meta, Apple, and their equivalents do not primarily produce commodities in the traditional sense. They control infrastructure — logistics networks, search algorithms, social graphs, app stores, cloud computing — and extract rent from those who need access to that infrastructure to reach markets, audiences, or services.
-
-The platform is a new form of monopoly capital. Its profits are not primarily surplus value extracted from its own employees (though that exists — warehouse workers, content moderators) but tolls levied on the economic activity of millions of businesses and billions of users. The platform does not need to produce anything to capture value; it positions itself between producers and consumers and collects a fraction of every transaction.
-
-This is why platform companies achieve extraordinary profit rates with relatively few employees compared to traditional industrial firms. They are not producing value at scale — they are extracting rent at scale, from value produced elsewhere in the economy.`
-  },
-  cf3: {
-    type: 'crisis',
-    title: 'Form — Intellectual property maximalism',
-    body: `Patents, copyrights, trade secrets, and data ownership function as rent-extraction mechanisms. The pharmaceutical company that patents a molecule for 20 years extracts rent from the healthcare system — charging prices far above the cost of production, which reflects not value created but monopoly power over knowledge. The software company whose algorithms are proprietary collects rent from every transaction they facilitate.
-
-IP maximalism has expanded precisely as productive surplus value has come under pressure. The extension of copyright terms, the strengthening of patent protection, the assertion of data ownership — all are ways of converting knowledge (which in principle can be reproduced at near-zero cost) into a scarce, rent-generating asset.
-
-This is capital's answer to the fact that knowledge, once produced, does not obey the logic of scarcity that grounds commodity value. The response is to legally impose artificial scarcity — to fence off the intellectual commons.`
-  },
-  g1: {
-    type: 'crisis',
-    title: 'Gig economy — Algorithmic management',
-    body: `The algorithm does what the foreman used to do, but more completely and without the legal obligations that came with employment. Ratings discipline worker behaviour continuously. Acceptance rates determine access to the platform. Surge pricing determines when it is economically rational for workers to be available. Deactivation — permanent and opaque — replaces dismissal with cause.
-
-This is what Marx called real subsumption: capital does not just formally employ labour (as in the putting-out system, where workers work at home with their own tools); it restructures the labour process from within, subordinating every detail of work to the logic of capital accumulation. The surveillance is not external to the work — it is embedded in every tap, every rating, every route taken.
-
-What is new in the platform era is the scale and granularity of this subsumption. Every second of a driver's working day is tracked, measured, and fed back into the algorithm's model of worker behaviour. The data produced by workers in the process of working is itself a product — used to improve the system that disciplines them.`
-  },
-  g2: {
-    type: 'crisis',
-    title: 'Gig economy — Risk externalised onto workers',
-    body: `By reclassifying workers as independent contractors, platforms accomplish a structural transformation in the distribution of risk and cost. The worker bears all fixed costs: vehicle purchase and maintenance, fuel, insurance, phone, data. The worker bears all temporal risk: idle time between jobs is unpaid, but that idle time is structurally necessary to ensure platform responsiveness — it is absorbed by the worker rather than the platform.
-
-From the perspective of SNLT, this is a mechanism to maximise the ratio of surplus labour time to necessary labour time by forcing workers to absorb all the dead time that would otherwise reduce the extraction rate. An employed driver gets paid while waiting for customers; a gig driver does not.
-
-The broader consequence is the transfer of the social wage — sick leave, pension contributions, unemployment insurance — from employer to worker (or to the state). Capital externalises its reproduction costs onto labour and the public sector while capturing the productive value workers generate during active working time.`
-  },
-  g3: {
-    type: 'politics',
-    title: 'Key political insight — Compression is inevitable; distribution is political',
-    body: `Technological compression of SNLT is structurally inevitable under capitalism — competitive pressure forces it, regardless of the intentions of any individual actor. This much is determined by the system's logic.
-
-But the social distribution of the costs and benefits of that compression is not inevitable. It is political — meaning it is determined by the balance of power between organised capital and organised labour, mediated by the state, ideology, and institutions.
-
-The history of capitalism is a history of fought-over productivity gains. The 8-hour day, the weekend, public education, the NHS, the welfare state — none of these were given. They were the result of organised labour being powerful enough to contest the distribution of productivity growth. What is called the postwar golden age was a period when, under specific conditions — strong unions, social democratic parties, the competitive pressure of the Soviet bloc, the memory of the Depression — productivity gains were shared more broadly.
-
-Since 1980, that balance has shifted. Productivity has continued to rise. Wages for most workers have stagnated in real terms. The difference has gone to capital. This is a political fact about the defeat of organised labour — not a technical fact about what automation necessitates.`
-  },
-  p1: {
-    type: 'question',
-    title: 'Postone — Transcend the labour-value form',
-    body: `Postone's reading is radical in a precise sense: he argues that most Marxists, including many who defend Marx's analysis, have fundamentally misread the target. The traditional left position reads Marx as being on the side of labour against capital — workers should seize what they produce; production should be democratised; the surplus should be distributed equitably.
-
-Postone argues this misses Marx's real critique. For him, both labour and capital are historically specific, alienated forms of social life — not eternal human categories. The goal is not to redistribute the product of labour or liberate labour from exploitation. It is to abolish the labour-value form entirely: to create a social organisation in which human activity is no longer mediated by abstract labour time, commodity exchange, or the wage relation.
-
-From this perspective, automation is not a threat but a structural opportunity. Capitalism generates — through its compulsive automation — the material possibility of a world in which most necessary production requires very little human time. That possibility is real. What blocks its realisation is not technology but the social relations that require labour to remain the basis of social reproduction, personal identity, and political belonging. The task is not to defend existing labour but to fight for the social reorganisation that would allow automation's gains to be appropriated by everyone.`
-  },
-  p2: {
-    type: 'question',
-    title: 'Dyer-Witheford — Reorganise the global proletariat',
-    body: `Dyer-Witheford's corrective to Postone is urgent and empirical. While Postone's analysis describes a long structural contradiction unfolding over decades, Dyer-Witheford points at actual human beings being ground up by the system right now: workers in Congolese mines extracting cobalt for phone batteries, garment workers in Bangladesh, Amazon warehouse pickers monitored by algorithms, content moderators in Manila processing trauma for pennies.
-
-His claim: the proletariat has not been abolished by automation — it has been dispersed, fragmented, and globalised in ways that make the forms of solidarity that 20th-century industrial labour built very difficult to reconstruct. The algorithm is not merely a management tool — it is a political technology of fragmentation, designed (structurally if not consciously) to prevent workers from recognising their common situation across national, ethnic, linguistic, and contractual divisions.
-
-The political task is therefore to understand how new forms of solidarity and collective power can be built across this fragmented, algorithmically managed global workforce. This requires analysis of the specific conditions in each sector and region, not waiting for the structural crisis to resolve itself from within. The two positions — Postone and Dyer-Witheford — are not contradictory. They operate at different temporal scales and levels of abstraction, and both are necessary.`
-  },
-  d1: {
-    type: 'question',
-    title: 'Fuchs — Unwaged labour thesis',
-    body: `Christian Fuchs and others in the digital labour tradition argue that when you use Facebook, Instagram, YouTube, or TikTok, you are performing real labour: producing content, generating behavioural and relational data, training recommendation algorithms, building the social network and engagement dynamics that attract advertisers and make the platform valuable.
-
-You are not paid for this. The platform appropriates the product. In SNLT terms: the "socially necessary time" to produce a post, a click, a data point, an hour of attention can in principle be theorised — it is implicit in the advertising revenue each unit of engagement generates. The surplus is the gap between what you produce (the value of your data and attention to advertisers) and what you receive (zero wages, plus free use of a service).
-
-This is structurally exploitation consistent with the Marxian framework. It extends the category of the working class to include unpaid digital activity and challenges the notion that leisure time has been fully decommodified. The implication is political: users are workers, and platform companies are extracting surplus from an enormous, globally distributed, unwaged workforce.`
-  },
-  d2: {
-    type: 'question',
-    title: 'Harvey — Monopoly rent thesis',
-    body: `An alternative reading, drawing on David Harvey's work on monopoly rent, argues that the Fuchs thesis conflates value creation with value appropriation. Platforms do not extract surplus value from user labour — they position themselves as gatekeepers over social infrastructure (communication, search, logistics) and extract rent from those who need access.
-
-Advertisers pay for attention as a scarce, monopolistically controlled resource — not for the product of a labour process in the Marxian sense. The value advertisers pay for was produced elsewhere in the economy (by the businesses being advertised) and is captured by the platform through its monopoly position. On this view, platform profits are a redistribution of surplus value generated elsewhere — not the creation of new value through a distinct labour process.
-
-The distinction matters practically as well as theoretically. If platform profits are rent, then the political response is monopoly regulation and the socialisation of infrastructure — not the organisation of user-workers as a labour force. If they are surplus value, the response is more like a union for the digital proletariat.`
-  },
-  d3: {
-    type: 'open',
-    title: 'Zuboff — Surveillance capitalism: a new accumulation logic',
-    body: `Shoshana Zuboff's concept of surveillance capitalism points to something that may genuinely exceed both the SNLT framework and Harvey's rent thesis. The raw material of this accumulation logic is not labour time, not a scarce resource, not even attention in the traditional sense — it is human experience itself: behaviour, prediction, nudging, and the modification of future behaviour.
-
-The product is not a commodity you consume but a behavioural modification product sold to third parties — advertisers, political campaigns, insurance companies, employers — who want to influence, predict, or price human action. You are not the customer; you are the raw material from which prediction products are manufactured.
-
-This represents what Marx called the movement from formal to real subsumption at an entirely new level: capital does not just employ human activity, it reaches into previously non-commodified domains of life — sociality, emotion, desire, political belief, intimate relationship — and restructures them as inputs to an accumulation process. Whether this fits within SNLT or requires an entirely new framework is a genuinely open theoretical question. What is clear is that the territory is new, and existing frameworks require serious development to map it.`
-  },
-  m1: {
-    type: 'question',
-    title: 'Why machines cannot replace the function of living labour',
-    body: `A machine is bought at its value — the SNLT embodied in producing the machine. It then transfers that value, gradually, to the commodities it helps produce, through wear and depreciation. It adds no new value beyond what was put into making it — it merely transmits what it already embodies.
-
-A worker, by contrast, is paid the value of their labour power — what it costs to reproduce their capacity to work: food, shelter, education, social reproduction. But during the working day, the worker can produce more value than the cost of their own reproduction. That gap — surplus value — is the source of profit.
-
-Machines cannot generate this gap. You cannot pay a machine less than it produces in value terms; it produces exactly what it cost to make, transferred gradually. There is no surplus. This is why, in the Marxian framework, the substitution of machines for workers reduces rather than increases the aggregate surplus value available to the system — even while increasing physical productivity dramatically. The paradox (more stuff, less value) is the structural expression of this distinction between living and dead labour.`
-  },
-  m2: {
-    type: 'open',
-    title: 'Structural consequence of generalised automation',
-    body: `An automated firm can be enormously profitable by winning market share from less-automated competitors. It produces below the old social average of SNLT while selling at or near the old market price — capturing the difference as profit. From the perspective of the individual firm, automation is rational and lucrative.
-
-But as automation generalises across an industry or economy, the social average falls to match the new technique. The competitive advantage disappears. Every firm now produces more cheaply — and the value embodied in each commodity falls. The price level falls. The aggregate surplus value in the system does not grow proportionally with physical output.
-
-The individual firm's rational strategy (automate to beat the average) is collectively self-defeating (the average falls, eliminating the advantage). This is a structural feature of capitalism, not a coordination failure that could be corrected with better information or policy. It is the mechanism through which the falling rate of profit and recurrent crises are generated at the system level — the macro expression of individual micro-rationality.`
-  },
-  t1: {
-    type: 'open',
-    title: 'Tension 1 — Rising productivity, stagnant wages',
-    body: `Since roughly 1980, productivity in the advanced capitalist economies has continued to rise. Real wages for the majority of workers have stagnated or fallen relative to productivity growth. The gap between productivity and median wages has widened to historic levels in the United States, United Kingdom, and much of Europe.
-
-This is not a technical fact about what automation necessitates. There is nothing in the physics of production that requires the gains from productivity growth to flow to capital owners rather than workers. The postwar decades demonstrated that productivity gains can be shared — wages and productivity rose together from the late 1940s to the mid-1970s.
-
-The severing of that link from roughly 1980 is a political fact: the systematic weakening of trade unions (Thatcher in the UK, Reagan in the US, similar processes across the OECD), the deregulation of capital markets allowing capital to move offshore in search of lower-wage labour, the shift in macroeconomic policy from full employment to inflation control, and the ideological offensive of neoliberalism that naturalised the idea that capital deserves the returns to investment. These were political choices — they could have been made differently.`
-  },
-  t2: {
-    type: 'open',
-    title: 'Tension 2 — Three destinations of productivity gains',
-    body: `When SNLT falls due to automation — when the same output can be produced with less labour — the resulting productivity gain must go somewhere. There are three destinations: to workers (higher wages or shorter working hours for the same pay); to consumers (lower prices); or to capital owners (higher profit margins and returns on investment).
-
-These are not equal possibilities under current conditions. They reflect a balance of forces. Capital is mobile across borders; labour is not — capital can relocate to lower-wage jurisdictions, while workers cannot easily follow. Unions have been systematically weakened. Algorithmic management atomises workers and makes collective action harder to organise. Ideology has successfully naturalised the idea that capital deserves the returns to automation because capital owns the technology.
-
-That last point deserves emphasis. The machines do not own themselves. The decision about who benefits from the output of machines is a social and political decision — made through the institutions of property law, contract, labour regulation, taxation, and the balance of organised power. It is presented as a market outcome, which naturalises it. It is actually a political outcome, which makes it contestable.`
-  },
-  t3: {
-    type: 'open',
-    title: 'Tension 3 — Is SNLT extensible to immaterial labour?',
-    body: `The SNLT framework faces genuine strain when applied to forms of labour that resist measurement in average time: affective labour (care, emotional support, therapeutic work), creative labour (writing, design, music), reproductive labour (domestic work, child-rearing), and digital activity (content creation, data generation, platform engagement).
-
-These activities have value — sometimes enormous market value. But they resist the averaging logic of SNLT in important ways. How do you define the "socially necessary time" to produce a song, a painting, an act of comfort, or a viral video? These are not simply faster or slower instances of a standardised process — they are qualitatively non-fungible in ways that industrial commodity production is not.
-
-Three responses are available. First: extend SNLT by arguing that even creative and affective work is disciplined by market competition into approximate averages — the market determines what a song is worth regardless of how long it took. Second: use rent theory to explain the value of immaterial products without grounding them in labour time. Third: develop a new framework adequate to what Hardt and Negri call biopolitical production — production that encompasses the whole of social life. The question is genuinely open, and different answers may be appropriate for different sectors.`
-  },
-  s1: {
-    type: 'politics',
-    title: 'Synthesis A — SNLT explains the crisis even as it is eroded',
-    body: `This is the core diagnostic power of the concept in the contemporary period. The claim is not that SNLT operates unchanged in the contemporary economy — it is that the erosion of SNLT is itself the explanation for the economy's most prominent features.
-
-The last four decades of financialisation, platform monopolies, intellectual property maximalism, housing crises, stagnant wages, and recurrent financial instability are not separate problems produced by bad policy choices, bad actors, or historical accident. They are one structural response to one structural problem: the erosion of the surplus-value-producing capacity of the production system as automation displaces living labour.
-
-Capital responds to the erosion of production-based surplus value by migrating to extraction: finance, rent, monopoly, data. Each of these represents capital finding new ways to claim a share of value without producing it — redirecting value from where it is still produced (by the remaining living labour, globally) to where capital is concentrated (finance centres, platform headquarters, patent holders). SNLT gives you the thread that connects all of these phenomena into a single explanatory framework.`
-  },
-  s2: {
-    type: 'politics',
-    title: 'Synthesis B — The historical possibility is real but not self-realising',
-    body: `Holding Postone and Dyer-Witheford together rather than choosing between them produces a fuller picture than either alone.
-
-Structurally (Postone): capitalism is generating — through its compulsive automation — the material conditions for its own supersession. The technology exists, or is being created, to massively reduce the necessary labour time required for material reproduction and free human beings from the compulsion to sell their time as the primary basis of social life. The barrier to this is not technological capacity but the social form — the set of relations (wage labour, commodity exchange, private ownership of the means of production) that requires most people to work in order to access the means of life.
-
-Politically (Dyer-Witheford): this supersession will not happen automatically, peacefully, or through the internal logic of capitalism alone. It requires organised collective agency from below — rebuilt across the fragmented, algorithmically managed global workforce, in new institutional forms adequate to the new conditions of digital capitalism. The historical possibility is real; whether it becomes actual depends on politics: on whether the people who have most to gain from a different social organisation of production and distribution can build the collective power to demand and win it.`
-  },
-  fa: {
-    type: 'politics',
-    title: 'Axiomatic conclusion — SNLT as diagnostic',
-    body: `Socially Necessary Labour Time remains the most powerful diagnostic category available for understanding the structural dynamics of contemporary capitalism — not despite being under pressure, but precisely because of it. The concept is most illuminating at the moment of its own erosion.
-
-The alternative frameworks available — neoclassical marginal utility theory, human capital theory, platform economics, behavioural economics — are largely unable to explain why rising productivity coexists with stagnant wages; why monopolies dominate the digital economy rather than being competed away; why financial crises recur with increasing frequency; why the gig economy took the specific institutional form it did; or why the last four decades look systematically different from the postwar period.
-
-SNLT connects all of these into a single coherent explanation rooted in the structural dynamics of how capitalism produces and distributes value. It does so while remaining genuinely open to extension: for immaterial and affective labour where the framework requires development; for the attention economy where the debate between the digital labour thesis and the monopoly rent thesis remains unresolved; and for the behavioural surplus logic of surveillance capitalism which may require a new conceptual framework rather than an extension of the existing one.
-
-The question of SNLT is never only a question in economic theory. It is a question about how human beings relate to each other through the medium of time — who controls it, who benefits from its compression, and whether it is possible to organise social life around something other than the compulsory sale of human existence in hourly increments.`
-  }
+  a1: { type:'axiom', title:'Axiom 1 — Labour is the source of value', body:`This is not a moral claim but a structural description of how capitalism works as a system of social coordination through commodity exchange. Value is not inherent in things; it is crystallised human labour time, recognised and validated through market exchange.\n\nAristotle posed the puzzle of commensurability centuries before capitalism: how can a bed and a house be exchanged at all, given their radical qualitative difference? He concluded exchange requires a common measure — but could not identify it. Marx answered: what makes qualitatively different things commensurable is the abstraction of all concrete labour into undifferentiated human effort measured in time. This abstraction is not a mental operation performed by economists — it is what capitalism actually does to labour through the wage relation and the commodity form.\n\nThis is what distinguishes Marx from Ricardo. Ricardo accepted the labour theory of value but treated it as an eternal truth. Marx historicised it: abstract labour as a real social form is specific to capitalism. In a different social organisation — production for use rather than exchange — the same physical activity would not be "labour" in this sense.` },
+  a2: { type:'axiom', title:'Axiom 2 — Value is socialised, not individual', body:`Your individual effort counts only to the degree it matches the socially average technique and intensity prevailing in your industry at this historical moment. If you take four hours where the average is one, you produce only one hour's worth of value — the market will not pay for your inefficiency. If you automate and take thirty minutes, you gain a temporary competitive advantage and earn a profit premium — until the average shifts.\n\nThis is what makes capitalism a system of perpetual technical revolution, regardless of the intentions of individual capitalists. Each firm is structurally compelled to beat the average. But as each firm improves, the average continuously resets. The social average is not a stable benchmark — it is a moving target that each act of competitive improvement raises.\n\nThis dynamic connects individual profit-seeking to the macro-level crisis of falling value per commodity. No individual firm intends to erode the value basis of the system — but each act of competitive innovation does precisely that at the aggregate level.` },
+  a3: { type:'axiom', title:'Axiom 3 — The working day is structurally divided', body:`Necessary labour time: the portion of the working day in which the worker reproduces the equivalent of their own wage — the cost of their food, shelter, skills, and social reproduction. This is what the capitalist pays for.\n\nSurplus labour time: the portion above that, which the worker performs but does not receive — this is appropriated by the capitalist as profit, and constitutes surplus value.\n\nThis is Marx's theory of exploitation — not a moral accusation but a structural description. The worker is paid the value of their labour power (what it costs to reproduce their capacity to work), not the value they produce. The gap between these two — surplus labour time — is the source of profit. No fraud is required. The wage relation, conducted fairly and openly, produces exploitation as its normal, unremarkable output.\n\nThe Ricardian socialists (Hodgskin, Thompson) saw this in the 1820s–40s and called it robbery. Marx accepted the diagnosis but argued they missed the systemic character: it is not theft from a specific capitalist to a specific worker — it is a structural feature of the wage-labour relation as such.` },
+  a4: { type:'axiom', title:'Axiom 4 — Competition compels automation', body:`No individual capitalist chooses to automate out of malice toward workers. They are compelled by the competitive logic of the system. The firm that reduces labour time below the social average earns a profit premium. The firm that fails to keep up is eventually undercut, loses market share, and is destroyed. Automation is not a policy option — it is a structural imperative.\n\nThis makes technological displacement of labour not an accident or a political choice but an expression of capitalism's deepest drive. And this generates capitalism's central contradiction: the system is constitutively driven to destroy the very substance — living labour — from which its value, and therefore its profit, is derived.\n\nIt is important to register how strange and total this contradiction is. Capitalism does not produce this dynamic occasionally or in specific sectors. It produces it universally and continuously, as the normal expression of its competitive logic. The system is structurally compelled toward its own crisis — not because of greed, bad policy, or moral failure, but because of the formal structure of how it organises the production of value.` },
+  c1: { type:'crisis', title:'Crisis logic — SNLT falls as automation spreads', body:`As automation generalises across an industry, the competitive advantage of the early adopter disappears and the new lower SNLT becomes the social average. More commodities are produced — in physical terms, productivity rises dramatically. But each commodity now embodies less value: less socialised human labour time is required to make it.\n\nThis is not a paradox; it is the mechanism. The same quantity of human labour now produces far more physical output, but the output is worth less per unit. A car that takes four hours to produce is worth less in value terms than a car that took forty hours — even though they are physically identical.\n\nThe consequence is that the aggregate value produced in the economy does not grow proportionally with physical output. GDP grows; value (in the Marxian sense) may stagnate or fall relative to the mass of commodities produced. This gap between physical productivity and value productivity is the material root of what presents itself in the financial system as recurrent crises, stagnation, and the restless search for new profit opportunities.` },
+  c2: { type:'crisis', title:'Crisis logic — Profit rates come under pressure', body:`If surplus value originates in living labour, and living labour is progressively replaced by dead labour (machines, constant capital), then the ratio of living to dead labour in production falls. Since surplus value is produced only by living labour, the mass of surplus value available relative to the total capital invested tends to fall.\n\nThis is Marx's law of the tendency of the rate of profit to fall — capitalism's most structurally important and most contested dynamic in Marxist political economy. It does not predict automatic collapse; there are countervailing tendencies (intensification of labour, reduction of wages, expansion into new markets, cheapening of constant capital). But these are countertendencies — they slow the process, they do not reverse its direction permanently.\n\nThe consequence is that the system enters periodic crises of overaccumulation: too much capital relative to the available opportunities for profitable investment in production. Capital then searches for other outlets — finance, speculation, rent — which is precisely the migration described in the next layer.` },
+  c3: { type:'crisis', title:'Crisis logic — Capital migrates to extraction', body:`When production cannot generate sufficient surplus value, capital moves to where it can still extract a return. This migration takes several forms: finance (money producing money through interest, speculation, and asset-price inflation); rent (controlling access to scarce assets — land, urban property, digital infrastructure, bandwidth, platform access); and monopoly (eliminating competition to set prices above value).\n\nThese are not new forms of value creation. A financial derivative does not produce value — it redistributes existing value. A landlord does not produce value — they extract rent from value produced elsewhere. A platform monopoly does not produce value — it captures a share of value produced by the businesses and workers that depend on its infrastructure.\n\nThis is the key diagnostic claim: the last four decades of financialisation, platform monopolies, intellectual property maximalism, housing crises, and rent extraction from data and attention are not aberrations produced by bad policy choices. They are capital's structural response to the erosion of its own value-creating foundation in production.` },
+  cf1: { type:'crisis', title:'Form — Financialisation', body:`The explosion of financial instruments, derivatives markets, asset-price inflation, and credit expansion since the 1970s is not an aberration produced by deregulation alone. Deregulation was a political choice — but it expressed a deeper structural pressure. Capital was accumulating faster than it could be profitably invested in productive activity, and it sought outlets.\n\nM–M′ displaces M–C–M′: capital circulates as money producing more money, bypassing the commodity and production phases. This is enormously profitable for those who control financial capital, and it is structurally rational from the perspective of the individual firm or investor. But from the perspective of the system as a whole, it represents an increasing disconnect between financial values and the underlying productive economy — the disconnect that periodically corrects itself in crises.\n\nThe 2008 financial crisis is the most vivid recent expression of this: a vast superstructure of financial claims resting on an insufficient base of real value-producing activity.` },
+  cf2: { type:'crisis', title:'Form — Platform monopoly', body:`Amazon, Google, Meta, Apple do not primarily produce commodities in the traditional sense. They control infrastructure — logistics networks, search algorithms, social graphs, app stores, cloud computing — and extract rent from those who need access to that infrastructure to reach markets, audiences, or services.\n\nThe platform is a new form of monopoly capital. Its profits are not primarily surplus value extracted from its own employees (though that exists) but tolls levied on the economic activity of millions of businesses and billions of users. The platform does not need to produce anything to capture value; it positions itself between producers and consumers and collects a fraction of every transaction.\n\nThis is why platform companies achieve extraordinary profit rates with relatively few employees compared to traditional industrial firms. They are not producing value at scale — they are extracting rent at scale, from value produced elsewhere in the economy.` },
+  cf3: { type:'crisis', title:'Form — IP maximalism and rent', body:`Patents, copyrights, trade secrets, and data ownership function as rent-extraction mechanisms. The pharmaceutical company that patents a molecule for 20 years extracts rent from the healthcare system — charging prices far above the cost of production, which reflects not value created but monopoly power over knowledge. The software company whose algorithms are proprietary collects rent from every transaction they facilitate.\n\nIP maximalism has expanded precisely as productive surplus value has come under pressure. The extension of copyright terms, the strengthening of patent protection, the assertion of data ownership — all are ways of converting knowledge (which in principle can be reproduced at near-zero cost) into a scarce, rent-generating asset.\n\nThis is capital's answer to the fact that knowledge, once produced, does not obey the logic of scarcity that grounds commodity value. The response is to legally impose artificial scarcity — to fence off the intellectual commons.` },
+  g1: { type:'crisis', title:'Gig economy — Algorithmic management', body:`The algorithm does what the foreman used to do, but more completely and without the legal obligations that came with employment. Ratings discipline worker behaviour continuously. Acceptance rates determine access to the platform. Surge pricing determines when it is economically rational for workers to be available. Deactivation — permanent and opaque — replaces dismissal with cause.\n\nThis is what Marx called real subsumption: capital does not just formally employ labour; it restructures the labour process from within, subordinating every detail of work to the logic of capital accumulation. The surveillance is not external to the work — it is embedded in every tap, every rating, every route taken.\n\nWhat is new in the platform era is the scale and granularity of this subsumption. Every second of a driver's working day is tracked, measured, and fed back into the algorithm's model of worker behaviour. The data produced by workers in the process of working is itself a product — used to improve the system that disciplines them.` },
+  g2: { type:'crisis', title:'Gig economy — Risk externalised onto workers', body:`By reclassifying workers as independent contractors, platforms accomplish a structural transformation in the distribution of risk and cost. The worker bears all fixed costs: vehicle purchase and maintenance, fuel, insurance, phone, data. The worker bears all temporal risk: idle time between jobs is unpaid, but that idle time is structurally necessary to ensure platform responsiveness — it is absorbed by the worker rather than the platform.\n\nFrom the perspective of SNLT, this is a mechanism to maximise the ratio of surplus labour time to necessary labour time by forcing workers to absorb all the dead time that would otherwise reduce the extraction rate. An employed driver gets paid while waiting for customers; a gig driver does not.\n\nThe broader consequence is the transfer of the social wage — sick leave, pension contributions, unemployment insurance — from employer to worker (or to the state). Capital externalises its reproduction costs onto labour and the public sector while capturing the productive value workers generate during active working time.` },
+  g3: { type:'politics', title:'Key political insight — Compression is inevitable; distribution is political', body:`Technological compression of SNLT is structurally inevitable under capitalism — competitive pressure forces it, regardless of the intentions of any individual actor. This much is determined by the system's logic.\n\nBut the social distribution of the costs and benefits of that compression is not inevitable. It is political — meaning it is determined by the balance of power between organised capital and organised labour, mediated by the state, ideology, and institutions.\n\nThe history of capitalism is a history of fought-over productivity gains. The 8-hour day, the weekend, public education, the NHS, the welfare state — none of these were given. They were the result of organised labour being powerful enough to contest the distribution of productivity growth. What is called the postwar golden age was a period when productivity gains were shared more broadly.\n\nSince 1980, that balance has shifted. Productivity has continued to rise. Wages for most workers have stagnated in real terms. The difference has gone to capital. This is a political fact about the defeat of organised labour — not a technical fact about what automation necessitates.` },
+  p1: { type:'question', title:'Postone — Transcend the labour-value form', body:`Postone's reading is radical in a precise sense: he argues that most Marxists have fundamentally misread the target. The traditional left position reads Marx as being on the side of labour against capital — workers should seize what they produce; production should be democratised; the surplus should be distributed equitably.\n\nPostone argues this misses Marx's real critique. For him, both labour and capital are historically specific, alienated forms of social life. The goal is not to redistribute the product of labour or liberate labour from exploitation. It is to abolish the labour-value form entirely: to create a social organisation in which human activity is no longer mediated by abstract labour time, commodity exchange, or the wage relation.\n\nFrom this perspective, automation is not a threat but a structural opportunity. Capitalism generates — through its compulsive automation — the material possibility of a world in which most necessary production requires very little human time. What blocks its realisation is not technology but the social relations that require labour to remain the basis of social reproduction, personal identity, and political belonging. The task is not to defend existing labour but to fight for the social reorganisation that would allow automation's gains to be appropriated by everyone.` },
+  p2: { type:'question', title:'Dyer-Witheford — Reorganise the global proletariat', body:`Dyer-Witheford's corrective to Postone is urgent and empirical. While Postone's analysis describes a long structural contradiction unfolding over decades, Dyer-Witheford points at actual human beings being ground up by the system right now: workers in Congolese mines extracting cobalt for phone batteries, garment workers in Bangladesh, Amazon warehouse pickers monitored by algorithms, content moderators in Manila processing trauma for pennies.\n\nHis claim: the proletariat has not been abolished by automation — it has been dispersed, fragmented, and globalised in ways that make the forms of solidarity that 20th-century industrial labour built very difficult to reconstruct. The algorithm is not merely a management tool — it is a political technology of fragmentation, designed structurally to prevent workers from recognising their common situation across national, ethnic, linguistic, and contractual divisions.\n\nThe political task is therefore to understand how new forms of solidarity and collective power can be built across this fragmented, algorithmically managed global workforce. The two positions — Postone and Dyer-Witheford — are not contradictory. They operate at different temporal scales and levels of abstraction, and both are necessary.` },
+  d1: { type:'question', title:'Fuchs — Unwaged labour thesis', body:`Christian Fuchs and others in the digital labour tradition argue that when you use Facebook, Instagram, YouTube, or TikTok, you are performing real labour: producing content, generating behavioural and relational data, training recommendation algorithms, building the social network and engagement dynamics that attract advertisers and make the platform valuable.\n\nYou are not paid for this. The platform appropriates the product. In SNLT terms: the "socially necessary time" to produce a post, a click, a data point, an hour of attention can in principle be theorised — it is implicit in the advertising revenue each unit of engagement generates. The surplus is the gap between what you produce and what you receive (zero wages, plus free use of a service).\n\nThis is structurally exploitation consistent with the Marxian framework. It extends the category of the working class to include unpaid digital activity and challenges the notion that leisure time has been fully decommodified. The implication is political: users are workers, and platform companies are extracting surplus from an enormous, globally distributed, unwaged workforce.` },
+  d2: { type:'question', title:'Harvey — Monopoly rent thesis', body:`An alternative reading, drawing on David Harvey's work on monopoly rent, argues that the Fuchs thesis conflates value creation with value appropriation. Platforms do not extract surplus value from user labour — they position themselves as gatekeepers over social infrastructure and extract rent from those who need access.\n\nAdvertisers pay for attention as a scarce, monopolistically controlled resource — not for the product of a labour process in the Marxian sense. The value advertisers pay for was produced elsewhere in the economy and is captured by the platform through its monopoly position. On this view, platform profits are a redistribution of surplus value generated elsewhere — not the creation of new value through a distinct labour process.\n\nThe distinction matters practically as well as theoretically. If platform profits are rent, then the political response is monopoly regulation and the socialisation of infrastructure. If they are surplus value, the response is more like a union for the digital proletariat.` },
+  d3: { type:'open', title:'Zuboff — Surveillance capitalism: a new accumulation logic', body:`Shoshana Zuboff's concept of surveillance capitalism points to something that may genuinely exceed both the SNLT framework and Harvey's rent thesis. The raw material of this accumulation logic is not labour time, not a scarce resource, not even attention in the traditional sense — it is human experience itself: behaviour, prediction, nudging, and the modification of future behaviour.\n\nThe product is not a commodity you consume but a behavioural modification product sold to third parties — advertisers, political campaigns, insurance companies, employers — who want to influence, predict, or price human action. You are not the customer; you are the raw material from which prediction products are manufactured.\n\nThis represents what Marx called the movement from formal to real subsumption at an entirely new level: capital reaches into previously non-commodified domains of life — sociality, emotion, desire, political belief, intimate relationship — and restructures them as inputs to an accumulation process. Whether this fits within SNLT or requires an entirely new framework is a genuinely open theoretical question.` },
+  m1: { type:'question', title:'Why machines cannot replace the function of living labour', body:`A machine is bought at its value — the SNLT embodied in producing the machine. It then transfers that value, gradually, to the commodities it helps produce, through wear and depreciation. It adds no new value beyond what was put into making it — it merely transmits what it already embodies.\n\nA worker, by contrast, is paid the value of their labour power — what it costs to reproduce their capacity to work. But during the working day, the worker can produce more value than the cost of their own reproduction. That gap — surplus value — is the source of profit.\n\nMachines cannot generate this gap. You cannot pay a machine less than it produces in value terms; it produces exactly what it cost to make, transferred gradually. There is no surplus. This is why, in the Marxian framework, the substitution of machines for workers reduces rather than increases the aggregate surplus value available to the system — even while increasing physical productivity dramatically.` },
+  m2: { type:'open', title:'Structural consequence of generalised automation', body:`An automated firm can be enormously profitable by winning market share from less-automated competitors. It produces below the old social average of SNLT while selling at or near the old market price — capturing the difference as profit. From the perspective of the individual firm, automation is rational and lucrative.\n\nBut as automation generalises across an industry or economy, the social average falls to match the new technique. The competitive advantage disappears. Every firm now produces more cheaply — and the value embodied in each commodity falls. The aggregate surplus value in the system does not grow proportionally with physical output.\n\nThe individual firm's rational strategy (automate to beat the average) is collectively self-defeating (the average falls, eliminating the advantage). This is a structural feature of capitalism, not a coordination failure. It is the mechanism through which the falling rate of profit and recurrent crises are generated at the system level.` },
+  t1: { type:'open', title:'Tension 1 — Rising productivity, stagnant wages', body:`Since roughly 1980, productivity in the advanced capitalist economies has continued to rise. Real wages for the majority of workers have stagnated or fallen relative to productivity growth. The gap between productivity and median wages has widened to historic levels in the United States, United Kingdom, and much of Europe.\n\nThis is not a technical fact about what automation necessitates. There is nothing in the physics of production that requires the gains from productivity growth to flow to capital owners rather than workers. The postwar decades demonstrated that productivity gains can be shared — wages and productivity rose together from the late 1940s to the mid-1970s.\n\nThe severing of that link from roughly 1980 is a political fact: the systematic weakening of trade unions, the deregulation of capital markets, the shift in macroeconomic policy from full employment to inflation control, and the ideological offensive of neoliberalism that naturalised the idea that capital deserves the returns to investment.` },
+  t2: { type:'open', title:'Tension 2 — Three destinations of productivity gains', body:`When SNLT falls due to automation — when the same output can be produced with less labour — the resulting productivity gain must go somewhere. There are three destinations: to workers (higher wages or shorter working hours); to consumers (lower prices); or to capital owners (higher profit margins and returns on investment).\n\nThese are not equal possibilities under current conditions. They reflect a balance of forces. Capital is mobile across borders; labour is not. Unions have been systematically weakened. Algorithmic management atomises workers and makes collective action harder to organise. Ideology has successfully naturalised the idea that capital deserves the returns to automation because capital owns the technology.\n\nThe machines do not own themselves. The decision about who benefits from the output of machines is a social and political decision — made through the institutions of property law, contract, labour regulation, taxation, and the balance of organised power. It is presented as a market outcome, which naturalises it. It is actually a political outcome, which makes it contestable.` },
+  t3: { type:'open', title:'Tension 3 — Is SNLT extensible to immaterial labour?', body:`The SNLT framework faces genuine strain when applied to forms of labour that resist measurement in average time: affective labour (care, emotional support, therapeutic work), creative labour (writing, design, music), reproductive labour (domestic work, child-rearing), and digital activity (content creation, data generation, platform engagement).\n\nThese activities have value — sometimes enormous market value. But they resist the averaging logic of SNLT in important ways. How do you define the "socially necessary time" to produce a song, a painting, an act of comfort, or a viral video? These are not simply faster or slower instances of a standardised process.\n\nThree responses are available. First: extend SNLT by arguing that even creative and affective work is disciplined by market competition into approximate averages. Second: use rent theory to explain the value of immaterial products without grounding them in labour time. Third: develop a new framework adequate to what Hardt and Negri call biopolitical production — production that encompasses the whole of social life.` },
+  s1: { type:'politics', title:'Synthesis A — SNLT explains the crisis even as it is eroded', body:`This is the core diagnostic power of the concept in the contemporary period. The claim is not that SNLT operates unchanged in the contemporary economy — it is that the erosion of SNLT is itself the explanation for the economy's most prominent features.\n\nThe last four decades of financialisation, platform monopolies, intellectual property maximalism, housing crises, stagnant wages, and recurrent financial instability are not separate problems produced by bad policy choices, bad actors, or historical accident. They are one structural response to one structural problem: the erosion of the surplus-value-producing capacity of the production system as automation displaces living labour.\n\nCapital responds to the erosion of production-based surplus value by migrating to extraction: finance, rent, monopoly, data. Each of these represents capital finding new ways to claim a share of value without producing it. SNLT gives you the thread that connects all of these phenomena into a single explanatory framework.` },
+  s2: { type:'politics', title:'Synthesis B — The historical possibility is real but not self-realising', body:`Holding Postone and Dyer-Witheford together rather than choosing between them produces a fuller picture than either alone.\n\nStructurally (Postone): capitalism is generating — through its compulsive automation — the material conditions for its own supersession. The technology exists to massively reduce the necessary labour time required for material reproduction and free human beings from the compulsion to sell their time. The barrier is not technological capacity but the social form — wage labour, commodity exchange, private ownership of the means of production.\n\nPolitically (Dyer-Witheford): this supersession will not happen automatically, peacefully, or through the internal logic of capitalism alone. It requires organised collective agency from below — rebuilt across the fragmented, algorithmically managed global workforce, in new institutional forms adequate to the new conditions of digital capitalism. The historical possibility is real; whether it becomes actual depends on politics.` },
+  fa: { type:'politics', title:'Axiomatic conclusion — SNLT as diagnostic', body:`Socially Necessary Labour Time remains the most powerful diagnostic category available for understanding the structural dynamics of contemporary capitalism — not despite being under pressure, but precisely because of it. The concept is most illuminating at the moment of its own erosion.\n\nThe alternative frameworks available — neoclassical marginal utility theory, human capital theory, platform economics, behavioural economics — are largely unable to explain why rising productivity coexists with stagnant wages; why monopolies dominate the digital economy rather than being competed away; why financial crises recur with increasing frequency; or why the gig economy took the specific institutional form it did.\n\nSNLT connects all of these into a single coherent explanation rooted in the structural dynamics of how capitalism produces and distributes value — while remaining genuinely open to extension for immaterial and affective labour, the attention economy, and the behavioural surplus logic of surveillance capitalism.\n\nThe question of SNLT is never only a question in economic theory. It is a question about how human beings relate to each other through the medium of time — who controls it, who benefits from its compression, and whether it is possible to organise social life around something other than the compulsory sale of human existence in hourly increments.` }
 };
 
-const typeColors = {
-  axiom: '#c9a84c',
-  crisis: '#d4713a',
-  politics: '#4a9e8a',
-  question: '#8a72c8',
-  open: '#c45a5a'
-};
-
-let activeNode = null;
+const typeColors = { axiom:'#8a6a1e', crisis:'#8c3d10', politics:'#1a5c50', question:'#3d2a8a', open:'#8a2020' };
 
 function show(id) {
   const n = nodes[id];
   if (!n) return;
-
-  // deactivate previous
   document.querySelectorAll('.node.active').forEach(el => el.classList.remove('active'));
-
-  // activate clicked
   const el = document.querySelector(`[onclick="show('${id}')"]`);
   if (el) el.classList.add('active');
 
   const titleEl = document.getElementById('panel-title');
-  const textEl = document.getElementById('panel-text');
-  const barEl = document.getElementById('panel-bar');
-  const counterEl = document.getElementById('panel-counter');
+  const textEl  = document.getElementById('panel-text');
+  const barEl   = document.getElementById('panel-bar');
+  const ctrEl   = document.getElementById('panel-counter');
 
-  // animate out
   textEl.classList.remove('visible');
-
   setTimeout(() => {
-    titleEl.innerHTML = `<span style="font-family:'Playfair Display',serif">${n.title}</span>`;
-    barEl.style.background = typeColors[n.type] || 'var(--border2)';
-    counterEl.textContent = id.toUpperCase();
-
-    // format body with paragraphs
-    const paras = n.body.split('\n\n').map(p => `<p style="margin-bottom:1.2em">${p.trim()}</p>`).join('');
+    titleEl.innerHTML = n.title;
+    barEl.style.background = typeColors[n.type] || '#ccc';
+    ctrEl.textContent = id.toUpperCase();
+    const paras = n.body.split('\n\n').map(p => `<p>${p.trim()}</p>`).join('');
     textEl.innerHTML = paras;
     textEl.classList.add('visible');
-  }, 150);
+  }, 140);
 
-  // mobile: open panel
   document.getElementById('panel').classList.add('open');
-  activeNode = id;
 }
 
-// keyboard navigation
-const nodeIds = Object.keys(nodes);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     document.getElementById('panel').classList.remove('open');
